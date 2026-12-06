@@ -1,0 +1,344 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hemali Suthar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: fixed dark brand bar (with orange tick) over a light, single-column reading page; gray "Beamer block" cards for entries */
+  :root{
+    --bar:#23373B; --bg:#FAFAFA; --surface:#FFFFFF;
+    --block:#E7EAEB; --block-head:#D3D8D9;
+    --ink:#20292B; --muted:#5E6A6E;
+    --orange:#EB811B; --blue:#1266AC; --slate:#47616A; --rust:#B4452F;
+    --line:#D7DBDC; --on-bar:#F3F6F6; --on-bar-dim:#9DB0B4;
+    --serif:'Spectral',Georgia,'Times New Roman',serif;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
+    font-size:16px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:700;text-wrap:balance;line-height:1.15;margin:0}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  p{margin:0}
+  ::selection{background:rgba(235,129,27,.28)}
+
+  /* paint the band above the sticky nav */
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+    background:var(--bar);z-index:30}
+
+  .wrap{max-width:62rem;margin:0 auto;
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+  /* ---- top brand bar ---- */
+  nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bar)}
+  nav .bar-tick{height:4px;background:var(--orange);width:92px}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    min-height:60px;padding-block:.5rem}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--on-bar)}
+  .brand .dot{color:var(--orange)}
+  .navlinks{display:flex;gap:1.35rem;flex-wrap:wrap}
+  .navlinks a{color:var(--on-bar-dim);font-size:.9rem;letter-spacing:.02em}
+  .navlinks a:hover{color:var(--on-bar);text-decoration:none}
+
+  /* ---- hero ---- */
+  .hero{padding-block:3.2rem 2.4rem}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.2rem);letter-spacing:-.01em}
+  .hero .role{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--ink);margin-top:.5rem;
+    font-family:var(--serif)}
+  .hero .grad{color:var(--muted)}
+  .rule{height:2px;background:var(--orange);margin:1.5rem 0;border:0}
+  .lede{max-width:60ch;color:var(--ink);font-size:1.02rem}
+  .affil{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem}
+  .affil .mark{width:5px;height:2.6rem;background:var(--blue);flex:none}
+  .affil .u{font-family:var(--serif);font-weight:700;color:var(--blue);letter-spacing:.04em;line-height:1.2}
+  .affil .s{color:var(--muted);font-size:.85rem}
+
+  /* contact chips */
+  .contact{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+  .chip{display:inline-flex;align-items:center;gap:.5rem;background:var(--surface);
+    border:1px solid var(--line);border-radius:3px;padding:.5rem .8rem;font-size:.88rem;color:var(--ink)}
+  .chip .k{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+  .chip .v{font-family:var(--mono);font-size:.82rem}
+  .chip.copy{cursor:pointer}
+  .chip.copy:hover{border-color:var(--orange)}
+  .chip.copy .tag{color:var(--orange);font-size:.72rem}
+
+  /* ---- sections ---- */
+  section{padding-block:1.8rem}
+  .sec-head{display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem}
+  .sec-head .tick{width:14px;height:22px;background:var(--orange);flex:none}
+  .sec-head h2{font-size:clamp(1.5rem,3.6vw,1.9rem)}
+  .sec-head .n{font-family:var(--mono);color:var(--muted);font-size:.85rem;margin-left:auto}
+
+  /* beamer-style block card */
+  .block{background:var(--block);border-radius:3px;overflow:hidden;margin-bottom:1.1rem}
+  .block .bhead{background:var(--block-head);padding:.7rem 1.1rem;display:flex;
+    align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .block .bhead h3{font-size:1.15rem}
+  .block .bhead .meta{color:var(--muted);font-size:.85rem;font-family:var(--mono);white-space:nowrap}
+  .block .bbody{padding:1rem 1.1rem}
+  .block .sub{color:var(--slate);font-style:italic;font-family:var(--serif);font-size:.95rem;margin-bottom:.6rem}
+  ul.ticks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem}
+  ul.ticks li{position:relative;padding-left:1.1rem;color:var(--ink);font-size:.96rem}
+  ul.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;
+    background:var(--blue);border-radius:50%}
+  .m{color:var(--orange);font-weight:600;font-family:var(--mono);font-size:.92em;
+    font-variant-numeric:tabular-nums}
+  .repo{font-family:var(--mono);font-size:.82rem}
+
+  /* skills grid */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+  .skill{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:.9rem 1rem}
+  .skill .st{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+  .skill .st .b{width:4px;height:1.1rem;background:var(--slate)}
+  .skill .st h4{font-size:.95rem;font-family:var(--sans);font-weight:700}
+  .skill .tags{display:flex;flex-wrap:wrap;gap:.4rem}
+  .tag{font-family:var(--mono);font-size:.76rem;background:var(--block);color:var(--ink);
+    padding:.22rem .5rem;border-radius:2px;border:1px solid var(--line)}
+
+  /* projects grid */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1rem}
+  .proj{background:var(--block);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+  .proj .bhead{background:var(--block-head);padding:.7rem 1rem}
+  .proj .bhead h3{font-size:1.05rem}
+  .proj .bbody{padding:.9rem 1rem;flex:1}
+
+  /* two-col rows (education / experience) */
+  .rows{display:flex;flex-direction:column;gap:.1rem}
+  .row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+    padding:.85rem 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .rt{font-family:var(--serif);font-weight:700;font-size:1.02rem}
+  .row .rs{color:var(--muted);font-size:.9rem}
+  .row .rd{color:var(--muted);font-family:var(--mono);font-size:.82rem;white-space:nowrap}
+
+  footer{background:var(--bar);color:var(--on-bar);margin-top:2rem}
+  footer .bar-tick{height:4px;background:var(--orange);width:92px}
+  footer .wrap{padding-block:1.8rem;display:flex;justify-content:space-between;
+    gap:1rem;flex-wrap:wrap;align-items:center}
+  footer .fnote{color:var(--on-bar-dim);font-size:.85rem}
+  footer a{color:var(--on-bar)}
+
+  @media (max-width:600px){
+    .navlinks{display:none}
+    .sec-head .n{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  html{scroll-behavior:smooth}
+  :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+</style>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">Hemali Suthar<span class="dot">.</span></span>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+    </div>
+  </div>
+  <div class="bar-tick"></div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Hemali Suthar</h1>
+    <p class="role">C++ systems &amp; GPU performance engineering <span class="grad">· MSc Computer Science, graduating Jul 2027</span></p>
+    <hr class="rule">
+    <p class="lede">I build and extend benchmarks for concurrent and GPU-accelerated software (CUDA, SYCL) on HPC clusters, and automate the measurement and profiling around them — writing the tooling, running the experiments, finding the root cause, and getting fixes accepted upstream.</p>
+    <div class="affil">
+      <span class="mark"></span>
+      <span>
+        <span class="u">UNIVERSITÄT WIEN</span><br>
+        <span class="s">Scientific Computing Group · Vienna, Austria</span>
+      </span>
+    </div>
+    <div class="contact">
+      <span class="chip copy" data-copy="hemalisuthar3@gmail.com" title="Click to copy">
+        <span class="k">Email</span><span class="v">hemalisuthar3@gmail.com</span><span class="tag" data-role="tag">copy</span>
+      </span>
+      <a class="chip" href="https://github.com/hemalii3" target="_blank" rel="noopener">
+        <span class="k">GitHub</span><span class="v">github.com/hemalii3</span>
+      </a>
+      <a class="chip" href="https://linkedin.com/in/hemalisuthar" target="_blank" rel="noopener">
+        <span class="k">LinkedIn</span><span class="v">in/hemalisuthar</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sec-head"><span class="tick"></span><h2>Profile</h2></div>
+    <p class="lede" style="max-width:72ch">MSc Computer Science student specialising in C++ systems programming, parallel and GPU computing, and performance engineering. My work sits where the code meets the machine: packed data layouts and alignment, register use and occupancy, auto-vectorisation, and the difference between what a model predicts and what the hardware actually does — measured on real HPC clusters and traced down to the machine code.</p>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="tick"></span><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill">
+        <div class="st"><span class="b"></span><h4>Languages</h4></div>
+        <div class="tags"><span class="tag">C++17/20</span><span class="tag">C</span><span class="tag">CUDA</span><span class="tag">SYCL</span><span class="tag">Python</span></div>
+      </div>
+      <div class="skill">
+        <div class="st"><span class="b"></span><h4>Profiling &amp; GPU</h4></div>
+        <div class="tags"><span class="tag">Nsight Systems</span><span class="tag">cuobjdump / SASS</span><span class="tag">AdaptiveCpp</span><span class="tag">DPC++ / oneDPL</span><span class="tag">perf</span><span class="tag">Chrome Trace</span></div>
+      </div>
+      <div class="skill">
+        <div class="st"><span class="b"></span><h4>Systems &amp; Testing</h4></div>
+        <div class="tags"><span class="tag">CMake</span><span class="tag">GoogleTest</span><span class="tag">ThreadSanitizer</span><span class="tag">AddressSanitizer</span><span class="tag">GitHub Actions CI</span><span class="tag">Docker</span><span class="tag">Slurm / HPC</span><span class="tag">Linux</span></div>
+      </div>
+      <div class="skill">
+        <div class="st"><span class="b"></span><h4>Automation &amp; Data</h4></div>
+        <div class="tags"><span class="tag">Benchmark automation</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">SQL</span></div>
+      </div>
+      <div class="skill">
+        <div class="st"><span class="b"></span><h4>Spoken languages</h4></div>
+        <div class="tags"><span class="tag">English — fluent</span><span class="tag">German — A2</span></div>
+      </div>
+      <div class="skill">
+        <div class="st"><span class="b"></span><h4>Work authorisation</h4></div>
+        <div class="tags"><span class="tag">Austrian student residence permit</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="sec-head"><span class="tick"></span><h2>HPC Research</h2>
+      <span class="n">Scientific Computing Group · Univ. Vienna</span></div>
+
+    <div class="block">
+      <div class="bhead">
+        <h3>Instruction-Level GPU Performance Portability on NVIDIA H100</h3>
+        <span class="meta">2026 — in progress</span>
+      </div>
+      <div class="bbody">
+        <p class="sub">Practical Course 2 (research project) · supervised by Rubén Laso</p>
+        <ul class="ticks">
+          <li>Comparing ISO C++ stdpar, hand-written CUDA and SYCL 2020 (AdaptiveCpp, DPC++/oneDPL) on the CloverLeaf and miniBUDE benchmarks, with a reproducible Bash/Python/Slurm pipeline where every figure regenerates from raw data.</li>
+          <li>Found a packed data layout that made CUDA <span class="m">2.6× slower</span> (7.80 vs. 3.03 ms); my 16-byte alignment fix was <strong>accepted upstream</strong> in miniBUDE (<a href="https://github.com/UoB-HPC/miniBUDE/issues/44" target="_blank" rel="noopener">issue&nbsp;#44</a>).</li>
+          <li>Used Nsight Systems and cuobjdump machine-code analysis to trace gaps to register use, spills and occupancy; showed AdaptiveCpp cannot emit IEEE-correct single-precision division/sqrt on NVIDIA and reported it upstream (AdaptiveCpp <a href="https://github.com/AdaptiveCpp/AdaptiveCpp/issues/2277" target="_blank" rel="noopener">issue&nbsp;#2277</a>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="bhead">
+        <h3>pSTL-Bench SYCL Backend Extension</h3>
+        <span class="meta">2026</span>
+      </div>
+      <div class="bbody">
+        <p class="sub">Practical Course 1 (research project) · supervised by Rubén Laso</p>
+        <ul class="ticks">
+          <li>Extended an open-source C++17 parallel-STL benchmark suite with a SYCL/AdaptiveCpp backend for five core algorithms, so identical source runs on CPU and GPU.</li>
+          <li>Profiling showed GPU runtime was <span class="m">~98% PCIe transfer</span> for memory-bound kernels, and SYCL on CPU ran <span class="m">~7× slower</span> than hand-tuned TBB because the compiler stopped auto-vectorising — findings that became the basis of the roofline offload advisor.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><span class="tick"></span><h2>Projects</h2>
+      <span class="n">C++ · Systems · Performance</span></div>
+    <div class="projects">
+
+      <div class="proj">
+        <div class="bhead"><h3>tiny-tracer</h3></div>
+        <div class="bbody">
+          <p style="color:var(--muted);font-size:.9rem;margin-bottom:.6rem">Low-overhead C++ instrumentation library</p>
+          <ul class="ticks">
+            <li>RAII function timing exporting Chrome Trace Event Format, viewable as flame graphs in Perfetto; tested under ThreadSanitizer and ASan/UBSan in CI.</li>
+            <li>Eliminated reallocation in the flush path, cutting per-call overhead from <span class="m">330 ns → 90 ns</span>, falling to <span class="m">52 ns</span> at 64 threads on a 64-core node.</li>
+          </ul>
+          <p class="repo" style="margin-top:.7rem"><a href="https://github.com/hemalii3/Tiny-tracer" target="_blank" rel="noopener">github.com/hemalii3/Tiny-tracer ↗</a></p>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="bhead"><h3>Concurrent pipeline with backpressure</h3></div>
+        <div class="bbody">
+          <p style="color:var(--muted);font-size:.9rem;margin-bottom:.6rem">Lock-free vs. mutex, measured</p>
+          <ul class="ticks">
+            <li>4-stage C++ pipeline built twice — mutex/condition-variable and lock-free bounded queues — to test whether lock-free actually helps when the consumer is slow.</li>
+            <li>Lock-free cut p99 latency only <span class="m">~6%</span> but used <span class="m">3.1× CPU</span> per wall-clock second vs. 0.7× for the mutex version; 13 GoogleTest tests pass under ThreadSanitizer in CI.</li>
+          </ul>
+          <p class="repo" style="margin-top:.7rem"><a href="https://github.com/hemalii3/pipeline-backpressure" target="_blank" rel="noopener">github.com/hemalii3/pipeline-backpressure ↗</a></p>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="bhead"><h3>Roofline GPU offload advisor</h3></div>
+        <div class="bbody">
+          <p style="color:var(--muted);font-size:.9rem;margin-bottom:.6rem">Predicting when offload pays off</p>
+          <ul class="ticks">
+            <li>C++/Python tool that predicts when GPU offload pays off from measured roofline micro-benchmarks, validated against pSTL-Bench on a 64-core CPU node and a Tesla V100.</li>
+            <li>Of five algorithms, only <span class="m">sort</span> benefited from offload; simple bounds needed a measured efficiency factor to predict accurately.</li>
+          </ul>
+          <p class="repo" style="margin-top:.7rem"><a href="https://github.com/hemalii3/roofline-advisor" target="_blank" rel="noopener">github.com/hemalii3/roofline-advisor ↗</a></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><span class="tick"></span><h2>Education</h2></div>
+    <div class="rows">
+      <div class="row">
+        <span><span class="rt">MSc Computer Science</span><br><span class="rs">University of Vienna, Austria</span></span>
+        <span class="rd">Mar 2025 — exp. Jul 2027</span>
+      </div>
+      <div class="row">
+        <span><span class="rt">BSc Computer Science</span><br><span class="rs">Sardar Patel University, India</span></span>
+        <span class="rd">Jun 2021 — May 2024</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="tick"></span><h2>Experience</h2></div>
+    <div class="rows">
+      <div class="row">
+        <span><span class="rt">Freelance Web Developer</span><br><span class="rs">Bhuj, India — websites &amp; e-shops (React, PHP) for small businesses</span></span>
+        <span class="rd">Mar 2024 — Dec 2024</span>
+      </div>
+      <div class="row">
+        <span><span class="rt">Web Development Intern · Teque7</span><br><span class="rs">Bhuj, India — full-stack web apps (React, Next.js, PHP)</span></span>
+        <span class="rd">Jan 2024 — Mar 2024</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="bar-tick"></div>
+  <div class="wrap">
+    <span class="fnote">Hemali Suthar · C++ &amp; GPU performance engineering · Vienna</span>
+    <span class="fnote"><a href="https://github.com/hemalii3" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/hemalisuthar" target="_blank" rel="noopener">LinkedIn</a> · hemalisuthar3@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+  // Copy-to-clipboard chips (clipboard write only; falls back to selection)
+  document.querySelectorAll('.chip.copy').forEach(function(c){
+    c.addEventListener('click',function(){
+      var val=c.getAttribute('data-copy'), tag=c.querySelector('[data-role="tag"]');
+      function done(){ if(tag){var o=tag.textContent; tag.textContent='copied ✓'; setTimeout(function(){tag.textContent=o;},1400);} }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(val).then(done).catch(select);
+      } else { select(); }
+      function select(){
+        var r=document.createRange(); r.selectNodeContents(c.querySelector('.v'));
+        var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); done();
+      }
+    });
+  });
+</script>
+
+</body></html>
